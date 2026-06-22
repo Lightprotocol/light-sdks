@@ -1,6 +1,3 @@
-use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout, Unaligned};
-
-#[repr(C)]
 #[cfg_attr(
     all(feature = "std", feature = "anchor"),
     derive(anchor_lang::AnchorDeserialize, anchor_lang::AnchorSerialize)
@@ -9,18 +6,7 @@ use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout, Unaligned};
     not(feature = "anchor"),
     derive(borsh::BorshDeserialize, borsh::BorshSerialize)
 )]
-#[derive(
-    Debug,
-    Clone,
-    Copy,
-    PartialEq,
-    Eq,
-    KnownLayout,
-    Immutable,
-    FromBytes,
-    IntoBytes,
-    Unaligned,
-)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CompressedProof {
     pub a: [u8; 32],
     pub b: [u8; 64],

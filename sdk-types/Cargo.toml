@@ -18,7 +18,6 @@ v2 = []
 cpi-context = []
 light-account = ["cpi-context"]
 poseidon = ["light-hasher/poseidon"]
-new-unique = ["dep:solana-pubkey"]
 
 [dependencies]
 anchor-lang = { workspace = true, optional = true }
@@ -29,17 +28,15 @@ light-macros = { workspace = true }
 light-program-profiler = { workspace = true }
 solana-msg = { workspace = true, optional = true }
 solana-program-error = { workspace = true, optional = true }
-solana-pubkey = { workspace = true, optional = true }
+solana-pubkey = { workspace = true, features = ["borsh"] }
 
 # External dependencies
 borsh = { workspace = true }
 bytemuck = { workspace = true }
 thiserror = { workspace = true }
 tinyvec = { workspace = true }
-zerocopy = { workspace = true, features = ["derive"] }
 
 [dev-dependencies]
-solana-pubkey = { workspace = true }
 solana-account-info = { workspace = true }
 light-account-checks = { workspace = true, features = ["solana", "test-only"] }
 rand = { workspace = true }

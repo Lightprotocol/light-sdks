@@ -1207,7 +1207,6 @@ dependencies = [
  "solana-pubkey 4.2.0",
  "thiserror 2.0.18",
  "tinyvec",
- "zerocopy",
 ]
 
 [[package]]

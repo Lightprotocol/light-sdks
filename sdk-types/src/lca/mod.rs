@@ -13,7 +13,7 @@
 //! | [`constants`] | Program IDs and account discriminators as byte arrays |
 //! | [`discriminators`] | Instruction discriminators for `invoke`, `invoke_cpi`, and queue operations |
 //! | [`instruction_data`] | Instruction data types and proof structs |
-//! | [`pubkey`] | `Pubkey` struct (re-exported at root) and `AsPubkey` conversion trait |
+//! | [`pubkey`] | Re-export of `solana_pubkey::Pubkey` |
 
 #[cfg(not(feature = "std"))]
 pub use alloc::{vec, vec::Vec};
