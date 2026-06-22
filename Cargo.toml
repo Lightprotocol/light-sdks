@@ -1,0 +1,103 @@
+[workspace]
+members = [
+    "account-checks",
+    "compressed-account",
+    "concurrent-merkle-tree",
+    "hasher",
+    "heap",
+    "macros",
+    "sdk",
+    "sdk-macros",
+    "sdk-types",
+    "zero-copy",
+    "zero-copy-derive",
+]
+resolver = "2"
+
+[profile.dev]
+opt-level = 0
+debug = "line-tables-only"
+strip = "none"
+
+# Compile proc-macro crates at full optimization. They run at build time, so
+# faster generated code means faster downstream compilation.
+[profile.dev.package.syn]
+opt-level = 3
+
+[profile.dev.package.proc-macro2]
+opt-level = 3
+
+[profile.dev.package.quote]
+opt-level = 3
+
+[profile.release]
+overflow-checks = true
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+# Solana
+solana-program = "2.3"
+solana-pubkey = "2.4.0"
+solana-cpi = "2.2"
+solana-msg = { version = "2.2" }
+solana-sysvar = { version = "2.2" }
+solana-program-error = { version = "2.2" }
+solana-account-info = { version = "2.2" }
+solana-clock = { version = "2.2" }
+solana-loader-v3-interface = { version = "5.0" }
+solana-instruction = "2.3"
+solana-system-interface = { version = "1" }
+
+# Pinocchio
+pinocchio = { version = "0.9" }
+pinocchio-system = { version = "0.3.0" }
+
+# Anchor
+anchor-lang = { version = "0.31.1" }
+
+# Anchor compatibility
+borsh = { version = "0.10.4", default-features = false }
+
+# Macro helpers
+proc-macro2 = "1.0"
+quote = "1.0"
+syn = { version = "2.0", features = ["visit", "visit-mut", "full"] }
+darling = "0.21"
+
+# Async ecosystem
+tokio = { version = "1.48.0", features = ["rt", "macros", "rt-multi-thread"] }
+
+# Error handling
+thiserror = "2.0"
+
+# Math and crypto
+ark-ff = "=0.5.0"
+ark-bn254 = "0.5"
+num-bigint = "0.4.6"
+num-traits = "0.2.19"
+zerocopy = { version = "0.8.25" }
+
+# Misc
+bytemuck = { version = "1.19.0" }
+tinyvec = "1.10.0"
+rand = "0.8.5"
+
+# Light Protocol (published crates)
+light-bounded-vec = { version = "2.0.1" }
+light-poseidon = { version = "0.4.0" }
+light-program-profiler = { version = "0.1.0" }
+
+# Light Protocol (local crates)
+light-hasher = { path = "hasher", version = "5.0.0", default-features = false }
+light-macros = { path = "macros", version = "2.2.0" }
+light-heap = { path = "heap", version = "2.0.0" }
+light-sdk-macros = { path = "sdk-macros", version = "0.23.0" }
+light-sdk-types = { path = "sdk-types", version = "0.23.0", default-features = false }
+light-compressed-account = { path = "compressed-account", version = "0.11.0", default-features = false }
+light-account-checks = { path = "account-checks", version = "0.8.0", default-features = false }
+light-zero-copy = { path = "zero-copy", version = "0.6.0", default-features = false }
+light-zero-copy-derive = { path = "zero-copy-derive", version = "0.6.0" }
+light-concurrent-merkle-tree = { version = "5.0.0", path = "concurrent-merkle-tree" }
