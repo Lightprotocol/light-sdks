@@ -134,6 +134,7 @@ pub mod solana_program {
         }
 
         pub fn get_account_info(&mut self) -> AccountInfo<'_> {
+            #[allow(deprecated)]
             AccountInfo {
                 key: &self.key,
                 is_signer: false,
@@ -142,7 +143,7 @@ pub mod solana_program {
                 data: Rc::new(RefCell::new(&mut self.data)),
                 owner: &self.owner,
                 executable: false,
-                rent_epoch: 0,
+                _unused: 0,
             }
         }
     }

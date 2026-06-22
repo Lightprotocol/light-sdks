@@ -34,13 +34,7 @@ pub struct InstructionDataInvokeCpi {
 impl LightInstructionData for InstructionDataInvokeCpi {
     #[cfg(feature = "alloc")]
     fn data(&self) -> Result<Vec<u8>, crate::lca::CompressedAccountError> {
-        #[cfg(feature = "anchor")]
-        use anchor_lang::AnchorSerialize as BorshSerialize;
-        #[cfg(not(feature = "anchor"))]
-        use borsh::BorshSerialize;
-
-        let inputs = self
-            .try_to_vec()
+        let inputs = borsh::to_vec(&self)
             .map_err(|_| crate::lca::CompressedAccountError::InvalidArgument)?;
         let mut data = Vec::with_capacity(12 + inputs.len());
         data.extend_from_slice(self.discriminator());

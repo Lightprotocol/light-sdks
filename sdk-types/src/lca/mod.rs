@@ -150,6 +150,10 @@ pub const OUTPUT_STATE_QUEUE_TYPE_V2: u64 = 5;
 )]
 #[derive(Debug, PartialEq, Clone, Copy)]
 #[repr(u64)]
+#[cfg_attr(
+    any(all(feature = "std", feature = "anchor"), not(feature = "anchor")),
+    borsh(use_discriminant = false)
+)]
 pub enum QueueType {
     NullifierV1 = NULLIFIER_QUEUE_TYPE_V1,
     AddressV1 = ADDRESS_QUEUE_TYPE_V1,
@@ -186,6 +190,10 @@ pub const ADDRESS_MERKLE_TREE_TYPE_V2: u64 = 4;
 )]
 #[derive(Debug, Ord, PartialEq, PartialOrd, Eq, Clone, Copy)]
 #[repr(u64)]
+#[cfg_attr(
+    any(all(feature = "std", feature = "anchor"), not(feature = "anchor")),
+    borsh(use_discriminant = false)
+)]
 pub enum TreeType {
     StateV1 = STATE_MERKLE_TREE_TYPE_V1,
     AddressV1 = ADDRESS_MERKLE_TREE_TYPE_V1,

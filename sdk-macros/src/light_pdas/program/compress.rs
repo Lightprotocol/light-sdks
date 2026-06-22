@@ -328,10 +328,10 @@ impl CompressBuilder {
                     std::marker::PhantomData<&'info ()>,
                 );
                 impl<'info> borsh::ser::BorshSerialize for CompressAccountsIdempotent<'info> {
-                    fn serialize<W: borsh::maybestd::io::Write>(
+                    fn serialize<W: std::io::Write>(
                         &self,
                         _writer: &mut W,
-                    ) -> ::core::result::Result<(), borsh::maybestd::io::Error> {
+                    ) -> ::core::result::Result<(), std::io::Error> {
                         Ok(())
                     }
                 }
