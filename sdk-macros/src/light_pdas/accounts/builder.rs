@@ -201,7 +201,7 @@ impl LightAccountsBuilder {
             // Reimburse fee payer for rent paid during PDA creation
             #rent_reimbursement
 
-            let instruction_data = light_compressed_account::instruction_data::with_account_info::InstructionDataInvokeCpiWithAccountInfo {
+            let instruction_data = light_sdk_types::lca::instruction_data::with_account_info::InstructionDataInvokeCpiWithAccountInfo {
                 mode: 1,
                 bump: crate::LIGHT_CPI_SIGNER.bump,
                 invoking_program_id: crate::LIGHT_CPI_SIGNER.program_id.into(),
@@ -209,7 +209,7 @@ impl LightAccountsBuilder {
                 is_compress: false,
                 with_cpi_context: false,
                 with_transaction_hash: false,
-                cpi_context: light_compressed_account::instruction_data::cpi_context::CompressedCpiContext::default(),
+                cpi_context: light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext::default(),
                 proof: #proof_access.proof.clone().0,
                 new_address_params: all_new_address_params,
                 account_infos: all_compressed_infos,

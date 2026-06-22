@@ -1,7 +1,7 @@
 mod common;
 
 use common::{make_dummy_account, make_valid_accounts};
-use light_compressed_account::instruction_data::{
+use light_sdk_types::lca::instruction_data::{
     compressed_proof::ValidityProof,
     with_account_info::{CompressedAccountInfo, InstructionDataInvokeCpiWithAccountInfo},
 };

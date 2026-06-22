@@ -1,7 +1,7 @@
 use light_account_checks::AccountInfoTrait;
-use light_compressed_account::compressed_account::PackedMerkleContext;
-// Re-export from light-compressed-account
-pub use light_compressed_account::instruction_data::data::PackedAddressTreeInfo;
+use crate::lca::compressed_account::PackedMerkleContext;
+// Re-export from the vendored lca module
+pub use crate::lca::instruction_data::data::PackedAddressTreeInfo;
 
 use crate::{cpi_accounts::TreeAccounts, AnchorDeserialize, AnchorSerialize};
 
@@ -26,7 +26,7 @@ impl From<PackedStateTreeInfo> for PackedMerkleContext {
 }
 
 /// Extension trait for PackedAddressTreeInfo SDK-specific methods.
-/// Since PackedAddressTreeInfo is defined in light-compressed-account,
+/// Since PackedAddressTreeInfo is defined in the vendored lca module,
 /// we use an extension trait to add methods that depend on SDK types.
 pub trait PackedAddressTreeInfoExt {
     fn get_tree_pubkey<T: AccountInfoTrait + Clone>(

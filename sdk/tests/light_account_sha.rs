@@ -4,7 +4,7 @@
 //! Tests cover: new_init, new_mut, new_empty, new_close, new_burn
 
 use borsh::{BorshDeserialize, BorshSerialize};
-use light_compressed_account::{
+use light_sdk_types::lca::{
     compressed_account::PackedMerkleContext,
     instruction_data::with_account_info::{CompressedAccountInfo, InAccountInfo, OutAccountInfo},
 };

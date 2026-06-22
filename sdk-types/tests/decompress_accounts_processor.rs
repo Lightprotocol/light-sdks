@@ -5,7 +5,7 @@ mod common;
 use borsh::{BorshDeserialize, BorshSerialize};
 use common::{make_config_account, make_dummy_account, make_valid_accounts, SkipVariant};
 use light_account_checks::account_info::test_account_info::solana_program::TestAccount;
-use light_compressed_account::{
+use light_sdk_types::lca::{
     compressed_account::PackedMerkleContext,
     instruction_data::{compressed_proof::ValidityProof, with_account_info::CompressedAccountInfo},
 };

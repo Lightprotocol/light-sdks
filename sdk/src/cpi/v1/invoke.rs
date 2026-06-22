@@ -1,4 +1,4 @@
-use light_compressed_account::instruction_data::{
+use light_sdk_types::lca::instruction_data::{
     compressed_proof::ValidityProof, invoke_cpi::InstructionDataInvokeCpi,
 };
 
@@ -41,7 +41,7 @@ use crate::{
 /// ```rust,no_run
 /// # use light_sdk::cpi::{v1::LightSystemProgramCpi, InvokeLightSystemProgram, LightCpiInstruction, CpiSigner};
 /// # use light_sdk::instruction::ValidityProof;
-/// # use light_compressed_account::instruction_data::data::NewAddressParamsPacked;
+/// # use light_sdk_types::lca::instruction_data::data::NewAddressParamsPacked;
 /// # use light_sdk::{LightAccount, LightDiscriminator};
 /// # use borsh::{BorshSerialize, BorshDeserialize};
 /// # use solana_pubkey::Pubkey;
@@ -143,7 +143,7 @@ impl LightSystemProgramCpi {
     #[must_use = "with_new_addresses returns a new value"]
     pub fn with_new_addresses(
         mut self,
-        new_address_params: &[light_compressed_account::instruction_data::data::NewAddressParamsPacked],
+        new_address_params: &[light_sdk_types::lca::instruction_data::data::NewAddressParamsPacked],
     ) -> Self {
         self.instruction_data = self.instruction_data.with_new_addresses(new_address_params);
         self
@@ -152,7 +152,7 @@ impl LightSystemProgramCpi {
     #[must_use = "with_input_compressed_accounts_with_merkle_context returns a new value"]
     pub fn with_input_compressed_accounts_with_merkle_context(
         mut self,
-        input_compressed_accounts_with_merkle_context: &[light_compressed_account::compressed_account::PackedCompressedAccountWithMerkleContext],
+        input_compressed_accounts_with_merkle_context: &[light_sdk_types::lca::compressed_account::PackedCompressedAccountWithMerkleContext],
     ) -> Self {
         self.instruction_data = self
             .instruction_data
@@ -165,7 +165,7 @@ impl LightSystemProgramCpi {
     #[must_use = "with_output_compressed_accounts returns a new value"]
     pub fn with_output_compressed_accounts(
         mut self,
-        output_compressed_accounts: &[light_compressed_account::instruction_data::data::OutputCompressedAccountWithPackedContext],
+        output_compressed_accounts: &[light_sdk_types::lca::instruction_data::data::OutputCompressedAccountWithPackedContext],
     ) -> Self {
         self.instruction_data = self
             .instruction_data
@@ -203,7 +203,7 @@ impl LightSystemProgramCpi {
     #[must_use = "with_cpi_context returns a new value"]
     pub fn with_cpi_context(
         mut self,
-        cpi_context: light_compressed_account::instruction_data::cpi_context::CompressedCpiContext,
+        cpi_context: light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext,
     ) -> Self {
         self.instruction_data = self.instruction_data.with_cpi_context(cpi_context);
         self
@@ -222,7 +222,7 @@ impl LightCpiInstruction for LightSystemProgramCpi {
     where
         A: AnchorSerialize + AnchorDeserialize + LightDiscriminator + Default,
     {
-        use light_compressed_account::compressed_account::PackedCompressedAccountWithMerkleContext;
+        use light_sdk_types::lca::compressed_account::PackedCompressedAccountWithMerkleContext;
 
         // Convert LightAccount to account info
         let account_info = account.to_account_info()?;
@@ -266,7 +266,7 @@ impl LightCpiInstruction for LightSystemProgramCpi {
     where
         A: AnchorSerialize + AnchorDeserialize + LightDiscriminator + DataHasher + Default,
     {
-        use light_compressed_account::compressed_account::PackedCompressedAccountWithMerkleContext;
+        use light_sdk_types::lca::compressed_account::PackedCompressedAccountWithMerkleContext;
 
         // Convert LightAccount to account info
         let account_info = account.to_account_info()?;
@@ -337,8 +337,8 @@ impl LightCpiInstruction for LightSystemProgramCpi {
     #[cfg(feature = "cpi-context")]
     fn get_cpi_context(
         &self,
-    ) -> &light_compressed_account::instruction_data::cpi_context::CompressedCpiContext {
-        use light_compressed_account::instruction_data::cpi_context::CompressedCpiContext;
+    ) -> &light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext {
+        use light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext;
         // Use a static default with all fields set to false/0
         static DEFAULT: CompressedCpiContext = CompressedCpiContext {
             set_context: false,
@@ -365,14 +365,14 @@ impl AnchorSerialize for LightSystemProgramCpi {
     }
 }
 
-impl light_compressed_account::InstructionDiscriminator for LightSystemProgramCpi {
+impl light_sdk_types::lca::InstructionDiscriminator for LightSystemProgramCpi {
     fn discriminator(&self) -> &'static [u8] {
         self.instruction_data.discriminator()
     }
 }
 
 impl LightInstructionData for LightSystemProgramCpi {
-    fn data(&self) -> Result<Vec<u8>, light_compressed_account::CompressedAccountError> {
+    fn data(&self) -> Result<Vec<u8>, light_sdk_types::lca::CompressedAccountError> {
         self.instruction_data.data()
     }
 }

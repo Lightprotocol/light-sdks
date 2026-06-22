@@ -1,4 +1,4 @@
-use light_compressed_account::instruction_data::with_account_info::CompressedAccountInfo;
+use light_sdk_types::lca::instruction_data::with_account_info::CompressedAccountInfo;
 
 use crate::error::{LightSdkError, Result};
 
@@ -49,7 +49,7 @@ pub fn transfer_compressed_sol(
 
 #[cfg(test)]
 mod tests {
-    use light_compressed_account::{
+    use light_sdk_types::lca::{
         compressed_account::PackedMerkleContext,
         instruction_data::with_account_info::{
             CompressedAccountInfo, InAccountInfo, OutAccountInfo,

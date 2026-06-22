@@ -4,7 +4,7 @@ use alloc::vec::Vec;
 use std::vec::Vec;
 
 use light_account_checks::AccountInfoTrait;
-use light_compressed_account::CpiSigner;
+use crate::lca::CpiSigner;
 
 use crate::{
     cpi_accounts::{CpiAccountsConfig, TreeAccounts},

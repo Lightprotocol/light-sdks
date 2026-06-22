@@ -8,7 +8,7 @@
 //!
 //! # Advanced Usage
 //!
-//! For maximum flexible light system program CPIs, see the [`lowlevel`] module or use `light-compressed-account` directly.
+//! For maximum flexible light system program CPIs, see the [`lowlevel`] module or use `light_sdk_types::lca` directly.
 
 mod accounts;
 #[cfg(feature = "cpi-context")]
@@ -47,7 +47,7 @@ pub use accounts_cpi_context::*;
 /// ```rust,no_run
 /// # use light_sdk::cpi::{v2::LightSystemProgramCpi, InvokeLightSystemProgram, LightCpiInstruction, CpiSigner};
 /// # use light_sdk::instruction::ValidityProof;
-/// # use light_compressed_account::instruction_data::data::NewAddressParamsAssignedPacked;
+/// # use light_sdk_types::lca::instruction_data::data::NewAddressParamsAssignedPacked;
 /// # use light_sdk::{LightAccount, LightDiscriminator};
 /// # use borsh::{BorshSerialize, BorshDeserialize};
 /// # use solana_pubkey::Pubkey;
@@ -139,7 +139,7 @@ pub use accounts_cpi_context::*;
 /// # Ok(())
 /// # }
 /// ```
-pub use light_compressed_account::instruction_data::with_account_info::InstructionDataInvokeCpiWithAccountInfo as LightSystemProgramCpi;
+pub use light_sdk_types::lca::instruction_data::with_account_info::InstructionDataInvokeCpiWithAccountInfo as LightSystemProgramCpi;
 
 /// Low-level types and functions for flexible Light system program CPIs.
 ///
@@ -153,20 +153,20 @@ pub use light_compressed_account::instruction_data::with_account_info::Instructi
 pub mod lowlevel {
 
     /// CPI context for batched compressed account operations.
-    pub use light_compressed_account::instruction_data::cpi_context::CompressedCpiContext;
+    pub use light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext;
     /// Account information for compressed accounts in CPI operations.
-    pub use light_compressed_account::instruction_data::with_account_info::CompressedAccountInfo;
+    pub use light_sdk_types::lca::instruction_data::with_account_info::CompressedAccountInfo;
     /// Input account information for compressed accounts.
-    pub use light_compressed_account::instruction_data::with_account_info::InAccountInfo;
+    pub use light_sdk_types::lca::instruction_data::with_account_info::InAccountInfo;
     /// Output account information for compressed accounts.
-    pub use light_compressed_account::instruction_data::with_account_info::OutAccountInfo;
+    pub use light_sdk_types::lca::instruction_data::with_account_info::OutAccountInfo;
     /// Input compressed account for read-only operations.
-    pub use light_compressed_account::instruction_data::with_readonly::InAccount;
+    pub use light_sdk_types::lca::instruction_data::with_readonly::InAccount;
     /// V2 CPI instruction data for read-only compressed account operations.
     ///
     /// Provides more flexibility for complex operations such as changing the compressed account owner.
     /// Most users should use [`crate::cpi::v2::LightSystemProgramCpi`] instead.
-    pub use light_compressed_account::instruction_data::with_readonly::InstructionDataInvokeCpiWithReadOnly;
+    pub use light_sdk_types::lca::instruction_data::with_readonly::InstructionDataInvokeCpiWithReadOnly;
 
     pub use crate::cpi::v2::accounts::to_account_metas;
 }

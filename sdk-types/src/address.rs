@@ -1,5 +1,5 @@
-// Re-export AddressSeed from light-compressed-account
-pub use light_compressed_account::address::AddressSeed;
+// Re-export AddressSeed from the vendored lca module
+pub use crate::lca::address::AddressSeed;
 
 pub type CompressedAddress = [u8; 32];
 pub mod v1 {
@@ -113,7 +113,7 @@ pub mod v2 {
         address_tree_pubkey: &[u8; 32],
         program_id: &[u8; 32],
     ) -> [u8; 32] {
-        light_compressed_account::address::derive_address(
+        crate::lca::address::derive_address(
             &address_seed.0,
             address_tree_pubkey,
             program_id,

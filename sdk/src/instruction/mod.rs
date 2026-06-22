@@ -42,7 +42,7 @@
 
 // Re-export instruction types from sdk-types (available on all targets)
 // SDK-specific: ValidityProof and CompressedProof
-pub use light_compressed_account::instruction_data::compressed_proof::{
+pub use light_sdk_types::lca::instruction_data::compressed_proof::{
     CompressedProof, ValidityProof,
 };
 pub use light_sdk_types::instruction::*;

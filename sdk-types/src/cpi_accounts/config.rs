@@ -1,4 +1,4 @@
-use light_compressed_account::CpiSigner;
+use crate::lca::CpiSigner;
 
 #[derive(Debug, Copy, Clone, PartialEq)]
 pub struct CpiAccountsConfig {

@@ -4,13 +4,13 @@ use alloc::vec::Vec;
 use std::vec::Vec;
 
 #[cfg(feature = "alloc")]
-use light_compressed_account::compressed_account::PackedCompressedAccountWithMerkleContext;
-use light_compressed_account::{
+use crate::lca::compressed_account::PackedCompressedAccountWithMerkleContext;
+use crate::lca::{
     compressed_account::PackedMerkleContext,
     instruction_data::with_account_info::{CompressedAccountInfo, InAccountInfo},
 };
 #[cfg(feature = "alloc")]
-use light_compressed_account::{
+use crate::lca::{
     compressed_account::{CompressedAccount, CompressedAccountData},
     instruction_data::data::OutputCompressedAccountWithPackedContext,
     Pubkey,

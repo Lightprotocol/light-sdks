@@ -1,4 +1,4 @@
-use light_compressed_account::instruction_data::compressed_proof::ValidityProof;
+use light_sdk_types::lca::instruction_data::compressed_proof::ValidityProof;
 
 #[cfg(feature = "poseidon")]
 use crate::DataHasher;
@@ -93,7 +93,7 @@ pub trait LightCpiInstruction: Sized {
     #[cfg(feature = "cpi-context")]
     fn get_cpi_context(
         &self,
-    ) -> &light_compressed_account::instruction_data::cpi_context::CompressedCpiContext;
+    ) -> &light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext;
 
     /// Returns whether this instruction has any read-only accounts.
     ///

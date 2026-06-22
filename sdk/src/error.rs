@@ -1,8 +1,7 @@
 use light_account_checks::error::AccountError;
-use light_compressed_account::CompressedAccountError;
+use light_sdk_types::lca::CompressedAccountError;
 use light_hasher::HasherError;
 use light_sdk_types::error::LightSdkTypesError;
-use light_zero_copy::errors::ZeroCopyError;
 use thiserror::Error;
 
 use crate::ProgramError;
@@ -95,8 +94,6 @@ pub enum LightSdkError {
     AccountError(#[from] AccountError),
     #[error(transparent)]
     Hasher(#[from] HasherError),
-    #[error(transparent)]
-    ZeroCopy(#[from] ZeroCopyError),
     #[error("Program error: {0}")]
     ProgramError(#[from] ProgramError),
     #[error("Compressed account error: {0}")]
@@ -252,7 +249,6 @@ impl From<LightSdkError> for u32 {
             LightSdkError::ReadOnlyAccountsNotSupportedInCpiContext => 16040,
             LightSdkError::AccountError(e) => e.into(),
             LightSdkError::Hasher(e) => e.into(),
-            LightSdkError::ZeroCopy(e) => e.into(),
             LightSdkError::ProgramError(e) => u64::from(e) as u32,
             LightSdkError::CompressedAccountError(e) => e.into(),
             LightSdkError::ExpectedTreeInfo => 16041,

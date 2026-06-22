@@ -1,4 +1,4 @@
-pub use light_compressed_account::LightInstructionData;
+pub use light_sdk_types::lca::LightInstructionData;
 use light_sdk_types::constants::{CPI_AUTHORITY_PDA_SEED, LIGHT_SYSTEM_PROGRAM_ID};
 use solana_account_info::AccountInfo;
 use solana_cpi::invoke_signed;
@@ -43,7 +43,7 @@ where
         #[cfg(feature = "cpi-context")]
         {
             // Check if CPI context operations are being attempted
-            use light_compressed_account::instruction_data::cpi_context::CompressedCpiContext;
+            use light_sdk_types::lca::instruction_data::cpi_context::CompressedCpiContext;
             if self.get_with_cpi_context()
                 || *self.get_cpi_context() == CompressedCpiContext::set()
                 || *self.get_cpi_context() == CompressedCpiContext::first()

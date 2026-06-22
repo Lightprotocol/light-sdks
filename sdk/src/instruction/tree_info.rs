@@ -1,4 +1,4 @@
-pub use light_compressed_account::compressed_account::{MerkleContext, PackedMerkleContext};
+pub use light_sdk_types::lca::compressed_account::{MerkleContext, PackedMerkleContext};
 use light_sdk_types::instruction::PackedAddressTreeInfo;
 
 #[cfg(not(target_os = "solana"))]
@@ -111,7 +111,7 @@ pub fn unpack_address_tree_info(
 #[cfg(test)]
 mod test {
 
-    use light_compressed_account::Pubkey;
+    use light_sdk_types::lca::Pubkey;
 
     use super::*;
 
@@ -145,7 +145,7 @@ mod test {
     #[test]
     fn test_pack_merkle_contexts() {
         let mut remaining_accounts = PackedAccounts::default();
-        use light_compressed_account::Pubkey;
+        use light_sdk_types::lca::Pubkey;
         let merkle_contexts = &[
             MerkleContext {
                 merkle_tree_pubkey: Pubkey::new_unique(),

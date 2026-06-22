@@ -545,9 +545,6 @@ name = "bytemuck"
 version = "1.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c8efb64bd706a16a1bdde310ae86b351e4d21550d98d056f22f8a7f7a2183fec"
-dependencies = [
- "bytemuck_derive",
-]
 
 [[package]]
 name = "bytemuck_derive"
@@ -965,12 +962,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "glob"
-version = "0.3.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280"
-
-[[package]]
 name = "hashbrown"
 version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1141,63 +1132,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "light-bounded-vec"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58cfa375d028164719e3ffef93d2e5c27855cc8a5bb5bf257b868d17c12a3e66"
-dependencies = [
- "bytemuck",
- "memoffset",
- "solana-program-error",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "light-compressed-account"
-version = "0.11.0"
-dependencies = [
- "anchor-lang",
- "ark-bn254",
- "ark-ff",
- "borsh 0.10.4",
- "bytemuck",
- "light-hasher",
- "light-heap",
- "light-macros",
- "light-poseidon",
- "light-program-profiler",
- "light-zero-copy",
- "num-bigint",
- "pinocchio",
- "rand 0.8.6",
- "solana-msg",
- "solana-program-error",
- "solana-pubkey",
- "thiserror 2.0.18",
- "tinyvec",
- "zerocopy",
-]
-
-[[package]]
-name = "light-concurrent-merkle-tree"
-version = "5.0.0"
-dependencies = [
- "ark-bn254",
- "ark-ff",
- "borsh 0.10.4",
- "light-bounded-vec",
- "light-hasher",
- "memoffset",
- "num-bigint",
- "num-traits",
- "pinocchio",
- "rand 0.8.6",
- "solana-program-error",
- "thiserror 2.0.18",
- "tokio",
-]
-
-[[package]]
 name = "light-hasher"
 version = "5.0.0"
 dependencies = [
@@ -1215,13 +1149,6 @@ dependencies = [
  "thiserror 2.0.18",
  "tinyvec",
  "zerocopy",
-]
-
-[[package]]
-name = "light-heap"
-version = "2.0.0"
-dependencies = [
- "anchor-lang",
 ]
 
 [[package]]
@@ -1276,15 +1203,11 @@ dependencies = [
  "borsh 0.10.4",
  "bytemuck",
  "light-account-checks",
- "light-compressed-account",
- "light-concurrent-merkle-tree",
  "light-hasher",
- "light-heap",
  "light-macros",
  "light-program-profiler",
  "light-sdk-macros",
  "light-sdk-types",
- "light-zero-copy",
  "num-bigint",
  "solana-account-info",
  "solana-clock",
@@ -1307,7 +1230,6 @@ dependencies = [
  "borsh 0.10.4",
  "darling",
  "light-account-checks",
- "light-compressed-account",
  "light-hasher",
  "light-macros",
  "light-poseidon",
@@ -1329,39 +1251,17 @@ dependencies = [
  "borsh 0.10.4",
  "bytemuck",
  "light-account-checks",
- "light-compressed-account",
  "light-hasher",
  "light-macros",
+ "light-program-profiler",
  "rand 0.8.6",
  "solana-account-info",
  "solana-msg",
  "solana-program-error",
  "solana-pubkey",
  "thiserror 2.0.18",
-]
-
-[[package]]
-name = "light-zero-copy"
-version = "0.6.0"
-dependencies = [
- "borsh 0.10.4",
- "light-zero-copy-derive",
- "pinocchio",
- "rand 0.8.6",
- "solana-program-error",
- "trybuild",
+ "tinyvec",
  "zerocopy",
-]
-
-[[package]]
-name = "light-zero-copy-derive"
-version = "0.6.0"
-dependencies = [
- "lazy_static",
- "proc-macro2",
- "quote",
- "rand 0.8.6",
- "syn 2.0.118",
 ]
 
 [[package]]
@@ -1865,15 +1765,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf41e0cfaf7226dca15e8197172c295a782857fcb97fad1808a166870dee75a3"
 dependencies = [
  "serde",
-]
-
-[[package]]
-name = "serde_spanned"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6662b5879511e06e8999a8a235d848113e942c9124f211511b16466ee2995f26"
-dependencies = [
- "serde_core",
 ]
 
 [[package]]
@@ -2763,12 +2654,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "target-triple"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "591ef38edfb78ca4771ee32cf494cb8771944bee237a9b91fc9c1424ac4b777b"
-
-[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2779,15 +2664,6 @@ dependencies = [
  "once_cell",
  "rustix",
  "windows-sys",
-]
-
-[[package]]
-name = "termcolor"
-version = "1.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755"
-dependencies = [
- "winapi-util",
 ]
 
 [[package]]
@@ -2846,27 +2722,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
 
 [[package]]
-name = "tokio"
-version = "1.52.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fc7f01b389ac15039e4dc9531aa973a135d7a4135281b12d7c1bc79fd57fffe"
-dependencies = [
- "pin-project-lite",
- "tokio-macros",
-]
-
-[[package]]
-name = "tokio-macros"
-version = "2.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "385a6cb71ab9ab790c5fe8d67f1645e6c450a7ce006a33de03daa956cf70a496"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.118",
-]
-
-[[package]]
 name = "toml"
 version = "0.5.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2882,24 +2737,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
 dependencies = [
  "serde",
- "serde_spanned 0.6.9",
+ "serde_spanned",
  "toml_datetime 0.6.11",
  "toml_edit 0.22.27",
-]
-
-[[package]]
-name = "toml"
-version = "1.1.2+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81f3d15e84cbcd896376e6730314d59fb5a87f31e4b038454184435cd57defee"
-dependencies = [
- "indexmap",
- "serde_core",
- "serde_spanned 1.1.1",
- "toml_datetime 1.1.1+spec-1.1.0",
- "toml_parser",
- "toml_writer",
- "winnow 1.0.3",
 ]
 
 [[package]]
@@ -2928,7 +2768,7 @@ checksum = "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
 dependencies = [
  "indexmap",
  "serde",
- "serde_spanned 0.6.9",
+ "serde_spanned",
  "toml_datetime 0.6.11",
  "toml_write",
  "winnow 0.7.15",
@@ -2960,27 +2800,6 @@ name = "toml_write"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
-
-[[package]]
-name = "toml_writer"
-version = "1.1.1+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "756daf9b1013ebe47a8776667b466417e2d4c5679d441c26230efd9ef78692db"
-
-[[package]]
-name = "trybuild"
-version = "1.0.117"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0710d4dfbeae4f9c390baa784c49858a7468fa433f3fe5d0ec5ebef651cf59f9"
-dependencies = [
- "glob",
- "serde",
- "serde_derive",
- "serde_json",
- "target-triple",
- "termcolor",
- "toml 1.1.2+spec-1.1.0",
-]
 
 [[package]]
 name = "typenum"
@@ -3095,15 +2914,6 @@ checksum = "a6430a72df5eb332242960fe84b3002a241163998241eb596d4f739b9757061d"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "winapi-util"
-version = "0.1.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
-dependencies = [
- "windows-sys",
 ]
 
 [[package]]

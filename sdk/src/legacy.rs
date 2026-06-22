@@ -1,7 +1,7 @@
 //! Legacy types re-imported from programs which should be removed as soon as
 //! possible.
 
-use light_compressed_account::instruction_data::{
+use light_sdk_types::lca::instruction_data::{
     compressed_proof::CompressedProof,
     cpi_context::CompressedCpiContext,
     data::{NewAddressParamsPacked, OutputCompressedAccountWithPackedContext},

@@ -12,7 +12,7 @@
 
 #![cfg_attr(not(feature = "std"), no_std)]
 
-#[cfg(feature = "alloc")]
+#[cfg(any(feature = "alloc", not(feature = "std")))]
 extern crate alloc;
 
 pub mod address;
@@ -21,8 +21,12 @@ pub mod cpi_accounts;
 pub mod cpi_context_write;
 pub mod error;
 pub mod instruction;
+pub mod lca;
 #[cfg(feature = "std")]
 pub mod pack_accounts;
+
+#[cfg(feature = "alloc")]
+pub mod types;
 
 // Re-exports
 #[cfg(feature = "anchor")]
@@ -31,7 +35,7 @@ pub use anchor_lang::{AnchorDeserialize, AnchorSerialize};
 pub use borsh::{BorshDeserialize as AnchorDeserialize, BorshSerialize as AnchorSerialize};
 pub use constants::*;
 pub use light_account_checks::{self, discriminator::Discriminator as LightDiscriminator};
-pub use light_compressed_account::CpiSigner;
+pub use crate::lca::CpiSigner;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, AnchorSerialize, AnchorDeserialize)]
 pub struct RentSponsor {

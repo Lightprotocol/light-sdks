@@ -8,7 +8,7 @@
 //!
 //! # Advanced Usage
 //!
-//! For maximum flexible light system program CPIs, see the [`lowlevel`] module or use `light-compressed-account` directly.
+//! For maximum flexible light system program CPIs, see the [`lowlevel`] module or use `light_sdk_types::lca` directly.
 
 mod accounts;
 mod invoke;

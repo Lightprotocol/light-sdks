@@ -30,11 +30,11 @@ pub mod borsh_compat {
         }
     }
 
-    impl From<light_compressed_account::instruction_data::compressed_proof::CompressedProof>
+    impl From<light_sdk_types::lca::instruction_data::compressed_proof::CompressedProof>
         for CompressedProof
     {
         fn from(
-            proof: light_compressed_account::instruction_data::compressed_proof::CompressedProof,
+            proof: light_sdk_types::lca::instruction_data::compressed_proof::CompressedProof,
         ) -> Self {
             Self {
                 a: proof.a,
@@ -45,7 +45,7 @@ pub mod borsh_compat {
     }
 
     impl From<CompressedProof>
-        for light_compressed_account::instruction_data::compressed_proof::CompressedProof
+        for light_sdk_types::lca::instruction_data::compressed_proof::CompressedProof
     {
         fn from(proof: CompressedProof) -> Self {
             Self {
@@ -56,18 +56,18 @@ pub mod borsh_compat {
         }
     }
 
-    impl From<light_compressed_account::instruction_data::compressed_proof::ValidityProof>
+    impl From<light_sdk_types::lca::instruction_data::compressed_proof::ValidityProof>
         for ValidityProof
     {
         fn from(
-            proof: light_compressed_account::instruction_data::compressed_proof::ValidityProof,
+            proof: light_sdk_types::lca::instruction_data::compressed_proof::ValidityProof,
         ) -> Self {
             Self(proof.0.map(|p| p.into()))
         }
     }
 
     impl From<ValidityProof>
-        for light_compressed_account::instruction_data::compressed_proof::ValidityProof
+        for light_sdk_types::lca::instruction_data::compressed_proof::ValidityProof
     {
         fn from(proof: ValidityProof) -> Self {
             Self(proof.0.map(|p| p.into()))

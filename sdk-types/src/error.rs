@@ -2,7 +2,7 @@
 use alloc::string::String;
 
 use light_account_checks::error::AccountError;
-use light_compressed_account::CompressedAccountError;
+use crate::lca::CompressedAccountError;
 use light_hasher::HasherError;
 use thiserror::Error;
 

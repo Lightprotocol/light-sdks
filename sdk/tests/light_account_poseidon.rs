@@ -8,7 +8,7 @@
 #![cfg(feature = "poseidon")]
 
 use borsh::{BorshDeserialize, BorshSerialize};
-use light_compressed_account::{
+use light_sdk_types::lca::{
     compressed_account::PackedMerkleContext,
     instruction_data::with_account_info::{CompressedAccountInfo, InAccountInfo, OutAccountInfo},
 };

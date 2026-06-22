@@ -20,8 +20,6 @@ light-hasher = { workspace = true, features = ["sha256"] }
 light-sdk-types = { workspace = true }
 
 [dev-dependencies]
-light-compressed-account = { workspace = true, features = ["std"] }
-light-sdk-types = { workspace = true }
 prettyplease = "0.2.29"
 solana-pubkey = { workspace = true, features = ["borsh"] }
 borsh = { workspace = true }

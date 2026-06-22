@@ -164,8 +164,6 @@ pub mod transfer;
 pub mod utils;
 
 pub use proof::borsh_compat;
-#[cfg(feature = "merkle-tree")]
-pub mod merkle_tree;
 
 // Re-export hasher types for macro-generated code
 pub mod hasher {
@@ -177,7 +175,7 @@ pub mod hasher {
 
 // Re-export compressed_account types for macro-generated code
 pub mod compressed_account {
-    pub use light_compressed_account::{
+    pub use light_sdk_types::lca::{
         address::derive_address,
         instruction_data::{
             data::NewAddressParamsAssignedPacked, with_account_info::CompressedAccountInfo,

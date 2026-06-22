@@ -1,5 +1,5 @@
-// Re-export core constants from light-compressed-account
-pub use light_compressed_account::constants::{
+// Re-export core constants from the vendored lca module
+pub use crate::lca::constants::{
     ACCOUNT_COMPRESSION_AUTHORITY_PDA, ACCOUNT_COMPRESSION_PROGRAM_ID, CPI_AUTHORITY_PDA_SEED,
     LIGHT_SYSTEM_PROGRAM_ID, REGISTERED_PROGRAM_PDA,
 };

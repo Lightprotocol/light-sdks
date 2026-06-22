@@ -1,16 +1,11 @@
 [workspace]
 members = [
     "account-checks",
-    "compressed-account",
-    "concurrent-merkle-tree",
     "hasher",
-    "heap",
     "macros",
     "sdk",
     "sdk-macros",
     "sdk-types",
-    "zero-copy",
-    "zero-copy-derive",
 ]
 resolver = "2"
 
@@ -93,11 +88,6 @@ light-program-profiler = { version = "0.1.0" }
 # Light Protocol (local crates)
 light-hasher = { path = "hasher", version = "5.0.0", default-features = false }
 light-macros = { path = "macros", version = "2.2.0" }
-light-heap = { path = "heap", version = "2.0.0" }
 light-sdk-macros = { path = "sdk-macros", version = "0.23.0" }
 light-sdk-types = { path = "sdk-types", version = "0.23.0", default-features = false }
-light-compressed-account = { path = "compressed-account", version = "0.11.0", default-features = false }
 light-account-checks = { path = "account-checks", version = "0.8.0", default-features = false }
-light-zero-copy = { path = "zero-copy", version = "0.6.0", default-features = false }
-light-zero-copy-derive = { path = "zero-copy-derive", version = "0.6.0" }
-light-concurrent-merkle-tree = { version = "5.0.0", path = "concurrent-merkle-tree" }

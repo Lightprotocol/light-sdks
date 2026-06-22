@@ -35,11 +35,11 @@
 //!     .into_new_address_params_packed(address_seed);
 //! ```
 
-pub use light_compressed_account::instruction_data::data::NewAddressParams;
+pub use light_sdk_types::lca::instruction_data::data::NewAddressParams;
 /// Struct passed into the light system program cpi to create a new address.
-pub use light_compressed_account::instruction_data::data::NewAddressParamsPacked as PackedNewAddressParams;
+pub use light_sdk_types::lca::instruction_data::data::NewAddressParamsPacked as PackedNewAddressParams;
 #[cfg(feature = "v2")]
-pub use light_compressed_account::instruction_data::data::{
+pub use light_sdk_types::lca::instruction_data::data::{
     NewAddressParamsAssigned, NewAddressParamsAssignedPacked, PackedReadOnlyAddress,
     ReadOnlyAddress,
 };

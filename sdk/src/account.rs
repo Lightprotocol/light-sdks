@@ -121,7 +121,7 @@
 
 use std::marker::PhantomData;
 
-use light_compressed_account::{
+use light_sdk_types::lca::{
     compressed_account::PackedMerkleContext,
     instruction_data::with_account_info::{CompressedAccountInfo, InAccountInfo, OutAccountInfo},
 };
@@ -187,7 +187,7 @@ pub use __internal::LightAccountInner;
 /// - `sha::LightAccount` for SHA256 hashing
 #[doc(hidden)]
 pub mod __internal {
-    use light_compressed_account::instruction_data::{
+    use light_sdk_types::lca::instruction_data::{
         data::OutputCompressedAccountWithPackedContext, with_readonly::InAccount,
     };
     use light_sdk_types::instruction::account_meta::CompressedAccountMetaBurn;
@@ -518,7 +518,7 @@ pub mod __internal {
 
             // Compute account hash for read-only account
             let account_hash = {
-                use light_compressed_account::compressed_account::{
+                use light_sdk_types::lca::compressed_account::{
                     CompressedAccount, CompressedAccountData,
                 };
 
@@ -594,7 +594,7 @@ pub mod __internal {
         pub fn to_packed_read_only_account(
             self,
         ) -> Result<
-            light_compressed_account::compressed_account::PackedReadOnlyCompressedAccount,
+            light_sdk_types::lca::compressed_account::PackedReadOnlyCompressedAccount,
             ProgramError,
         > {
             let account_hash = self
@@ -606,7 +606,7 @@ pub mod __internal {
                 .input
                 .ok_or(ProgramError::InvalidAccountData)?;
 
-            use light_compressed_account::compressed_account::PackedReadOnlyCompressedAccount;
+            use light_sdk_types::lca::compressed_account::PackedReadOnlyCompressedAccount;
             Ok(PackedReadOnlyCompressedAccount {
                 root_index: input_account.root_index,
                 merkle_context: input_account.merkle_context,
@@ -871,7 +871,7 @@ pub mod __internal {
 
             // Compute account hash for read-only account
             let account_hash = {
-                use light_compressed_account::compressed_account::{
+                use light_sdk_types::lca::compressed_account::{
                     CompressedAccount, CompressedAccountData,
                 };
 
@@ -946,7 +946,7 @@ pub mod __internal {
         pub fn to_packed_read_only_account(
             self,
         ) -> Result<
-            light_compressed_account::compressed_account::PackedReadOnlyCompressedAccount,
+            light_sdk_types::lca::compressed_account::PackedReadOnlyCompressedAccount,
             ProgramError,
         > {
             let account_hash = self
@@ -958,7 +958,7 @@ pub mod __internal {
                 .input
                 .ok_or(ProgramError::InvalidAccountData)?;
 
-            use light_compressed_account::compressed_account::PackedReadOnlyCompressedAccount;
+            use light_sdk_types::lca::compressed_account::PackedReadOnlyCompressedAccount;
             Ok(PackedReadOnlyCompressedAccount {
                 root_index: input_account.root_index,
                 merkle_context: input_account.merkle_context,
