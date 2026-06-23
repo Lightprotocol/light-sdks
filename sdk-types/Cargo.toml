@@ -32,9 +32,11 @@ solana-pubkey = { workspace = true, features = ["borsh"] }
 
 # External dependencies
 borsh = { workspace = true }
-bytemuck = { workspace = true }
+bytemuck = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 tinyvec = { workspace = true }
+light-zero-copy = { workspace = true, features = ["std"] }
+zerocopy = { workspace = true, features = ["derive"] }
 
 [dev-dependencies]
 solana-account-info = { workspace = true }

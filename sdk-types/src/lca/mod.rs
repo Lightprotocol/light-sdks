@@ -30,6 +30,7 @@ pub mod constants;
 pub mod discriminators;
 pub use light_hasher::hash_chain;
 pub mod instruction_data;
+pub mod nullifier;
 pub mod pubkey;
 pub use instruction_data::traits::{InstructionDiscriminator, LightInstructionData};
 pub use light_hasher::bigint::bigint_to_be_bytes_array;
