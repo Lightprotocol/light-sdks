@@ -50,6 +50,7 @@ solana-cpi = "3.1"
 solana-msg = { version = "3.1" }
 solana-sysvar = { version = "4.0" }
 solana-program-error = { version = "3.0" }
+solana-define-syscall = { version = "5.1" }
 solana-account-info = { version = "3.1" }
 solana-clock = { version = "3.0" }
 solana-loader-v3-interface = { version = "8.0" }
@@ -130,7 +131,7 @@ light-poseidon = { version = "0.4.0" }
 light-program-profiler = { version = "0.1.0" }
 
 # Light Protocol (local crates)
-light-hasher = { path = "hasher", version = "6.0.0", default-features = false }
+light-hasher = { path = "hasher", version = "6.0.1", default-features = false }
 light-macros = { path = "macros", version = "3.0.0" }
 light-sdk-macros = { path = "sdk-macros", version = "0.24.0" }
 light-sdk = { path = "sdk", version = "0.24.0", default-features = false }

@@ -2597,7 +2597,7 @@ dependencies = [
 
 [[package]]
 name = "light-hasher"
-version = "6.0.0"
+version = "6.0.1"
 dependencies = [
  "ark-bn254 0.5.0",
  "ark-ff 0.5.0",
@@ -2608,6 +2608,7 @@ dependencies = [
  "rand 0.8.6",
  "sha2 0.10.9",
  "sha3",
+ "solana-define-syscall 5.1.0",
  "solana-program-error 3.0.1",
  "solana-pubkey 4.2.0",
  "thiserror 2.0.18",
