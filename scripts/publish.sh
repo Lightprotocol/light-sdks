@@ -30,7 +30,11 @@ fi
 
 # Collect publishable workspace members (publish field absent => publishable;
 # `publish = false` shows up as an empty array in cargo metadata).
-mapfile -t PKGS < <(
+# Note: avoid `mapfile` (bash 4+) so this runs on macOS's default bash 3.2.
+PKGS=()
+while IFS= read -r line; do
+  PKGS+=("$line")
+done < <(
   cargo metadata --no-deps --format-version 1 \
     | jq -r '.packages[] | select(.publish == null) | .name' \
     | sort

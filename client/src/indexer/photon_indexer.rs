@@ -1103,23 +1103,40 @@ impl Indexer for PhotonIndexer {
                         message: e.to_string(),
                     })?;
 
-                let mut proof_vec: Vec<[u8; 32]> = photon_proof
+                let proof_vec: Vec<[u8; 32]> = photon_proof
                     .proof
                     .iter()
                     .map(|x| Hash::from_base58(x))
                     .collect::<Result<Vec<[u8; 32]>, IndexerError>>()?;
 
+                // The returned proof carries the on-chain canopy; trim it so the
+                // proof matches what the program expects (depth-10 canopy -> 16
+                // nodes). This previously used a fixed `[_; 16]` buffer and
+                // `copy_from_slice`, which PANICS when the trimmed proof is a
+                // different length (e.g. a V2 batched address tree). Fail gracefully
+                // with an error instead of panicking when the proof is out of
+                // bounds for the expected length.
                 const ADDRESS_TREE_CANOPY_DEPTH: usize = 10;
-                if proof_vec.len() < ADDRESS_TREE_CANOPY_DEPTH {
+                const ADDRESS_TREE_PROOF_LEN: usize = 16;
+                let trimmed_len = proof_vec
+                    .len()
+                    .checked_sub(ADDRESS_TREE_CANOPY_DEPTH)
+                    .ok_or_else(|| {
+                        IndexerError::InvalidParameters(format!(
+                            "Address proof length ({}) is less than canopy depth ({})",
+                            proof_vec.len(),
+                            ADDRESS_TREE_CANOPY_DEPTH,
+                        ))
+                    })?;
+                if trimmed_len != ADDRESS_TREE_PROOF_LEN {
                     return Err(IndexerError::InvalidParameters(format!(
-                        "Address proof length ({}) is less than canopy depth ({})",
-                        proof_vec.len(),
-                        ADDRESS_TREE_CANOPY_DEPTH,
+                        "Address proof length after canopy ({}) does not match expected ({}); \
+                         this tree is not a supported V1 address tree",
+                        trimmed_len, ADDRESS_TREE_PROOF_LEN,
                     )));
                 }
-                proof_vec.truncate(proof_vec.len() - ADDRESS_TREE_CANOPY_DEPTH);
-                let mut proof_arr = [[0u8; 32]; 16];
-                proof_arr.copy_from_slice(&proof_vec);
+                let mut proof_vec = proof_vec;
+                proof_vec.truncate(trimmed_len);
 
                 let root = Hash::from_base58(&photon_proof.root).map_err(|e| {
                     IndexerError::Base58DecodeError {
@@ -1134,7 +1151,7 @@ impl Indexer for PhotonIndexer {
                     low_address_value,
                     low_address_next_index: photon_proof.next_index as u64,
                     low_address_next_value: next_address_value,
-                    low_address_proof: proof_arr.to_vec(),
+                    low_address_proof: proof_vec,
                     root,
                     root_seq: photon_proof.root_seq,
                     new_low_element: None,

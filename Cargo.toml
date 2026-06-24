@@ -130,18 +130,18 @@ light-poseidon = { version = "0.4.0" }
 light-program-profiler = { version = "0.1.0" }
 
 # Light Protocol (local crates)
-light-hasher = { path = "hasher", version = "5.0.0", default-features = false }
-light-macros = { path = "macros", version = "2.2.0" }
-light-sdk-macros = { path = "sdk-macros", version = "0.23.0" }
-light-sdk = { path = "sdk", version = "0.23.0", default-features = false }
-light-sdk-types = { path = "sdk-types", version = "0.23.0", default-features = false }
-light-account-checks = { path = "account-checks", version = "0.8.0", default-features = false }
-light-zero-copy = { path = "zero-copy", version = "0.6.0", default-features = false }
-light-zero-copy-derive = { path = "zero-copy-derive", version = "0.6.0" }
-light-concurrent-merkle-tree = { path = "concurrent-merkle-tree", version = "5.0.0" }
-light-indexed-merkle-tree = { path = "indexed-merkle-tree", version = "5.0.0" }
-light-indexed-array = { path = "indexed-array", version = "0.3.0" }
-light-merkle-tree-metadata = { path = "merkle-tree-metadata", version = "0.11.0" }
-light-merkle-tree-reference = { path = "merkle-tree-reference", version = "4.0.0" }
-light-event = { path = "event", version = "0.23.1" }
-light-prover-client = { path = "prover-client", version = "8.0.0" }
+light-hasher = { path = "hasher", version = "6.0.0", default-features = false }
+light-macros = { path = "macros", version = "3.0.0" }
+light-sdk-macros = { path = "sdk-macros", version = "0.24.0" }
+light-sdk = { path = "sdk", version = "0.24.0", default-features = false }
+light-sdk-types = { path = "sdk-types", version = "0.24.0", default-features = false }
+light-account-checks = { path = "account-checks", version = "0.9.0", default-features = false }
+light-zero-copy = { path = "zero-copy", version = "0.7.0", default-features = false }
+light-zero-copy-derive = { path = "zero-copy-derive", version = "0.7.0" }
+light-concurrent-merkle-tree = { path = "concurrent-merkle-tree", version = "6.0.0" }
+light-indexed-merkle-tree = { path = "indexed-merkle-tree", version = "6.0.0" }
+light-indexed-array = { path = "indexed-array", version = "0.4.0" }
+light-merkle-tree-metadata = { path = "merkle-tree-metadata", version = "0.12.0" }
+light-merkle-tree-reference = { path = "merkle-tree-reference", version = "5.0.0" }
+light-event = { path = "event", version = "0.24.0" }
+light-prover-client = { path = "prover-client", version = "9.0.0" }

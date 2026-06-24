@@ -1,6 +1,6 @@
 [package]
 name = "light-concurrent-merkle-tree"
-version = "5.0.0"
+version = "6.0.0"
 edition = "2021"
 description = "Concurrent Merkle tree implementation"
 readme = "README.md"
