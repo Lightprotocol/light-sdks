@@ -1644,4 +1644,3 @@ impl PhotonIndexer {
         .await
     }
 }
-

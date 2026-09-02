@@ -5,9 +5,10 @@ use super::LightClient;
 use crate::indexer::{
     Address, AddressWithTree, CompressedAccount, GetCompressedAccountsByOwnerConfig,
     GetCompressedTokenAccountsByOwnerOrDelegateOptions, Hash, Indexer, IndexerError,
-    IndexerRpcConfig, Items, ItemsWithCursor, MerkleProof, NewAddressProofWithContext, OwnerBalance,
-    PaginatedOptions, QueueElementsResult, QueueElementsV2Options, QueueInfoResult, QueueLeafIndex,
-    Response, RetryConfig, SignatureWithMetadata, TokenBalance, ValidityProofWithContext,
+    IndexerRpcConfig, Items, ItemsWithCursor, MerkleProof, NewAddressProofWithContext,
+    OwnerBalance, PaginatedOptions, QueueElementsResult, QueueElementsV2Options, QueueInfoResult,
+    QueueLeafIndex, Response, RetryConfig, SignatureWithMetadata, TokenBalance,
+    ValidityProofWithContext,
 };
 
 #[async_trait]

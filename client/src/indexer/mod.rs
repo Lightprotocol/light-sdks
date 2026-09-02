@@ -19,8 +19,8 @@ pub use types::{
     InputQueueData, InterfaceTreeInfo, MerkleProof, MerkleProofWithContext,
     NewAddressProofWithContext, NextTreeInfo, OutputQueueData, OwnerBalance, ProofOfLeaf,
     QueueElementsResult, QueueInfo, QueueInfoResult, QueueLeafIndex, RootIndex,
-    SignatureWithMetadata, SolanaAccountData, StateMerkleTreeAccounts, StateQueueData, TokenBalance,
-    TreeInfo, ValidityProofWithContext,
+    SignatureWithMetadata, SolanaAccountData, StateMerkleTreeAccounts, StateQueueData,
+    TokenBalance, TreeInfo, ValidityProofWithContext,
 };
 mod options;
 pub use options::*;
