@@ -28,26 +28,53 @@ elif [ -n "${1:-}" ]; then
   exit 1
 fi
 
+# Return 0 if crate $1 at version $2 is already on crates.io, by reading the
+# sparse index (https://doc.rust-lang.org/cargo/reference/registry-index.html).
+published_on_crates_io() {
+  local name="$1" version="$2" path
+  case "${#name}" in
+    1) path="1/$name" ;;
+    2) path="2/$name" ;;
+    3) path="3/${name:0:1}/$name" ;;
+    *) path="${name:0:2}/${name:2:2}/$name" ;;
+  esac
+  curl -sf -A "light-sdks-publish" "https://index.crates.io/$path" \
+    | jq -e --arg v "$version" 'select(.vers == $v)' >/dev/null 2>&1
+}
+
 # Collect publishable workspace members (publish field absent => publishable;
-# `publish = false` shows up as an empty array in cargo metadata).
+# `publish = false` shows up as an empty array in cargo metadata) and drop the
+# ones whose current version is already on crates.io, so a single-crate bump
+# publishes only that crate.
 # Note: avoid `mapfile` (bash 4+) so this runs on macOS's default bash 3.2.
 PKGS=()
-while IFS= read -r line; do
-  PKGS+=("$line")
+SKIPPED=()
+while IFS=$'\t' read -r name version; do
+  if published_on_crates_io "$name" "$version"; then
+    SKIPPED+=("$name@$version")
+  else
+    PKGS+=("$name@$version")
+  fi
 done < <(
   cargo metadata --no-deps --format-version 1 \
-    | jq -r '.packages[] | select(.publish == null) | .name' \
+    | jq -r '.packages[] | select(.publish == null) | "\(.name)\t\(.version)"' \
     | sort
 )
 
+if [ "${#SKIPPED[@]}" -gt 0 ]; then
+  echo "Already on crates.io, skipping (${#SKIPPED[@]}):"
+  printf '  %s\n' "${SKIPPED[@]}"
+  echo ""
+fi
+
 if [ "${#PKGS[@]}" -eq 0 ]; then
-  echo "No publishable workspace crates found." >&2
-  exit 1
+  echo "Nothing to publish: every workspace crate version is already on crates.io."
+  exit 0
 fi
 
 PKG_ARGS=()
 for pkg in "${PKGS[@]}"; do
-  PKG_ARGS+=(-p "$pkg")
+  PKG_ARGS+=(-p "${pkg%@*}")
 done
 
 echo "========================================="

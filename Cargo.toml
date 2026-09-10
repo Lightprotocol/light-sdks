@@ -48,11 +48,11 @@ solana-program = "4.0"
 solana-pubkey = "4.2"
 solana-cpi = "3.1"
 solana-msg = { version = "3.1" }
-solana-sysvar = { version = "4.0" }
+solana-sysvar = { version = "4.1" }
 solana-program-error = { version = "3.0" }
-solana-define-syscall = { version = "5.1" }
+solana-define-syscall = { version = "5.2" }
 solana-account-info = { version = "3.1" }
-solana-clock = { version = "3.0" }
+solana-clock = { version = "3.1" }
 solana-loader-v3-interface = { version = "8.0" }
 solana-instruction = "3.4"
 solana-system-interface = { version = "3.2" }
@@ -62,10 +62,10 @@ solana-rpc-client-api = "4.2"
 solana-account-decoder-client-types = "4.2"
 solana-transaction-status-client-types = "4.2"
 solana-banks-client = { version = "4.2", features = ["agave-unstable-api"] }
-solana-message = "4.2"
+solana-message = "4.4"
 solana-transaction = "4.1"
-solana-transaction-error = "3.0"
-solana-hash = "4.3"
+solana-transaction-error = "3.3"
+solana-hash = "4.5"
 solana-signature = "3.4"
 solana-commitment-config = "3.1"
 solana-account = "4.3"
@@ -73,7 +73,7 @@ solana-keypair = "3.1.2"
 solana-compute-budget-interface = "3.0"
 
 # SPL
-spl-token-2022-interface = "2.0"
+spl-token-2022-interface = "3.1"
 spl-pod = "0.7"
 
 # Pinocchio
@@ -81,7 +81,7 @@ pinocchio = { version = "0.9" }
 pinocchio-system = { version = "0.3.0" }
 
 # Anchor
-anchor-lang = { version = "1.0.2" }
+anchor-lang = { version = "1.2.0" }
 
 # Anchor compatibility (Anchor 1.0 uses borsh 1.x)
 borsh = { version = "1.5", default-features = false, features = ["derive"] }
@@ -132,18 +132,18 @@ light-poseidon = { version = "0.4.0" }
 light-program-profiler = { version = "0.1.0" }
 
 # Light Protocol (local crates)
-light-hasher = { path = "hasher", version = "6.0.1", default-features = false }
+light-hasher = { path = "hasher", version = "7.0.0", default-features = false }
 light-macros = { path = "macros", version = "3.0.0" }
-light-sdk-macros = { path = "sdk-macros", version = "0.24.0" }
-light-sdk = { path = "sdk", version = "0.24.0", default-features = false }
-light-sdk-types = { path = "sdk-types", version = "0.24.0", default-features = false }
-light-account-checks = { path = "account-checks", version = "0.9.0", default-features = false }
+light-sdk-macros = { path = "sdk-macros", version = "0.25.0" }
+light-sdk = { path = "sdk", version = "0.25.0", default-features = false }
+light-sdk-types = { path = "sdk-types", version = "0.25.0", default-features = false }
+light-account-checks = { path = "account-checks", version = "0.10.0", default-features = false }
 light-zero-copy = { path = "zero-copy", version = "0.7.0", default-features = false }
 light-zero-copy-derive = { path = "zero-copy-derive", version = "0.7.0" }
-light-concurrent-merkle-tree = { path = "concurrent-merkle-tree", version = "6.0.0" }
-light-indexed-merkle-tree = { path = "indexed-merkle-tree", version = "6.0.0" }
-light-indexed-array = { path = "indexed-array", version = "0.4.0" }
-light-merkle-tree-metadata = { path = "merkle-tree-metadata", version = "0.12.0" }
-light-merkle-tree-reference = { path = "merkle-tree-reference", version = "5.0.0" }
-light-event = { path = "event", version = "0.24.0" }
-light-prover-client = { path = "prover-client", version = "9.0.0" }
+light-concurrent-merkle-tree = { path = "concurrent-merkle-tree", version = "7.0.0" }
+light-indexed-merkle-tree = { path = "indexed-merkle-tree", version = "7.0.0" }
+light-indexed-array = { path = "indexed-array", version = "0.5.0" }
+light-merkle-tree-metadata = { path = "merkle-tree-metadata", version = "0.13.0" }
+light-merkle-tree-reference = { path = "merkle-tree-reference", version = "6.0.0" }
+light-event = { path = "event", version = "0.25.0" }
+light-prover-client = { path = "prover-client", version = "10.0.0" }
