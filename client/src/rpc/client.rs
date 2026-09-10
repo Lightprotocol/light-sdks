@@ -6,11 +6,11 @@ use std::{
 use async_trait::async_trait;
 use borsh::BorshDeserialize;
 use bs58;
-use light_sdk_types::lca::TreeType;
 use light_event::{
     event::{BatchPublicTransactionEvent, PublicTransactionEvent},
     parse::event_from_light_transaction,
 };
+use light_sdk_types::lca::TreeType;
 use solana_account::Account;
 use solana_clock::Slot;
 use solana_commitment_config::CommitmentConfig;
@@ -36,7 +36,12 @@ use crate::rpc::get_light_state_tree_infos::{
 };
 use crate::{
     indexer::{photon_indexer::PhotonIndexer, Indexer, TreeInfo},
-    rpc::{errors::RpcError, merkle_tree::MerkleTreeExt, Rpc},
+    rpc::{
+        errors::RpcError,
+        merkle_tree::MerkleTreeExt,
+        tx_v1::{build_v1_transaction, TransactionConfig},
+        Rpc,
+    },
 };
 
 /// V2 batched state trees.
@@ -243,10 +248,38 @@ impl LightClient {
             latest_blockhash,
         );
 
+        let (signature, slot) = self.process_transaction_with_context(transaction).await?;
+
+        self.fetch_batched_events(instructions_vec.as_slice(), signature, slot)
+    }
+
+    async fn _create_and_send_v1_transaction_with_batched_event(
+        &mut self,
+        instructions: &[Instruction],
+        payer: &Pubkey,
+        signers: &[&Keypair],
+        config: TransactionConfig,
+    ) -> Result<Option<(Vec<BatchPublicTransactionEvent>, Signature, Slot)>, RpcError> {
+        let latest_blockhash = self.client.get_latest_blockhash()?;
+        let transaction =
+            build_v1_transaction(instructions, payer, signers, latest_blockhash, config)?;
+
         let (signature, slot) = self
-            .process_transaction_with_context(transaction.clone())
+            .process_versioned_transaction_with_context(transaction)
             .await?;
 
+        self.fetch_batched_events(instructions, signature, slot)
+    }
+
+    /// Fetches the confirmed transaction `signature` and parses Light events
+    /// from `instructions_vec` (the outer instructions as sent) and the inner
+    /// instructions reported by the RPC.
+    fn fetch_batched_events(
+        &self,
+        instructions_vec: &[Instruction],
+        signature: Signature,
+        slot: Slot,
+    ) -> Result<Option<(Vec<BatchPublicTransactionEvent>, Signature, Slot)>, RpcError> {
         let mut vec = Vec::new();
         let mut vec_accounts = Vec::new();
         let mut program_ids = Vec::new();
@@ -266,7 +299,7 @@ impl LightClient {
             let rpc_transaction_config = RpcTransactionConfig {
                 encoding: Some(UiTransactionEncoding::Base64),
                 commitment: Some(self.client.commitment()),
-                ..Default::default()
+                max_supported_transaction_version: Some(1),
             };
             let transaction = self
                 .client
@@ -319,20 +352,35 @@ impl LightClient {
                                     )
                                 })?;
                             vec.push(data);
+                            let program_id = account_keys
+                                .get(ui_compiled_instruction.program_id_index as usize)
+                                .ok_or_else(|| {
+                                    RpcError::CustomError(
+                                        "Instruction program id index out of bounds".to_string(),
+                                    )
+                                })?;
                             program_ids.push(light_sdk_types::lca::Pubkey::new_from_array(
-                                account_keys[ui_compiled_instruction.program_id_index as usize]
-                                    .to_bytes(),
+                                program_id.to_bytes(),
                             ));
-                            vec_accounts.push(
-                                accounts
-                                    .iter()
-                                    .map(|x| {
-                                        light_sdk_types::lca::Pubkey::new_from_array(
-                                            account_keys[(*x) as usize].to_bytes(),
-                                        )
-                                    })
-                                    .collect(),
-                            );
+                            let instruction_accounts = accounts
+                                .iter()
+                                .map(|x| {
+                                    account_keys
+                                        .get(*x as usize)
+                                        .map(|key| {
+                                            light_sdk_types::lca::Pubkey::new_from_array(
+                                                key.to_bytes(),
+                                            )
+                                        })
+                                        .ok_or_else(|| {
+                                            RpcError::CustomError(
+                                                "Instruction account index out of bounds"
+                                                    .to_string(),
+                                            )
+                                        })
+                                })
+                                .collect::<Result<Vec<_>, RpcError>>()?;
+                            vec_accounts.push(instruction_accounts);
                         }
                         UiInstruction::Parsed(_) => {
                             println!("Parsed instructions are not implemented yet");
@@ -373,12 +421,45 @@ impl LightClient {
             latest_blockhash,
         );
 
+        let (signature, slot) = self.process_transaction_with_context(transaction).await?;
+
+        self.parse_event_from_instructions::<T>(instructions_vec.as_slice(), signature, slot)
+    }
+
+    async fn _create_and_send_v1_transaction_with_event<T>(
+        &mut self,
+        instructions: &[Instruction],
+        payer: &Pubkey,
+        signers: &[&Keypair],
+        config: TransactionConfig,
+    ) -> Result<Option<(T, Signature, u64)>, RpcError>
+    where
+        T: BorshDeserialize + Send + Debug,
+    {
+        let latest_blockhash = self.client.get_latest_blockhash()?;
+        let transaction =
+            build_v1_transaction(instructions, payer, signers, latest_blockhash, config)?;
+
         let (signature, slot) = self
-            .process_transaction_with_context(transaction.clone())
+            .process_versioned_transaction_with_context(transaction)
             .await?;
 
+        self.parse_event_from_instructions::<T>(instructions, signature, slot)
+    }
+
+    /// Tries to deserialize `T` from the data of each outer instruction and,
+    /// failing that, from the inner instructions of the confirmed transaction.
+    fn parse_event_from_instructions<T>(
+        &self,
+        instructions: &[Instruction],
+        signature: Signature,
+        slot: Slot,
+    ) -> Result<Option<(T, Signature, u64)>, RpcError>
+    where
+        T: BorshDeserialize + Send + Debug,
+    {
         let mut parsed_event = None;
-        for instruction in &transaction.message.instructions {
+        for instruction in instructions {
             let ix_data = instruction.data.clone();
             match T::deserialize(&mut &instruction.data[..]) {
                 Ok(e) => {
@@ -414,7 +495,7 @@ impl LightClient {
         let rpc_transaction_config = RpcTransactionConfig {
             encoding: Some(UiTransactionEncoding::Base64),
             commitment: Some(self.client.commitment()),
-            ..Default::default()
+            max_supported_transaction_version: Some(1),
         };
         let transaction = self
             .client
@@ -767,7 +848,7 @@ impl Rpc for LightClient {
                     RpcTransactionConfig {
                         encoding: Some(UiTransactionEncoding::Base64),
                         commitment: Some(self.client.commitment()),
-                        ..Default::default()
+                        max_supported_transaction_version: Some(1),
                     },
                 )
                 .map_err(RpcError::from)?
@@ -812,7 +893,10 @@ impl Rpc for LightClient {
             ._create_and_send_transaction_with_batched_event(instructions, payer, signers)
             .await?;
 
-        let event = parsed_event.map(|(e, signature, slot)| (e[0].event.clone(), signature, slot));
+        let event = parsed_event.and_then(|(e, signature, slot)| {
+            e.first()
+                .map(|first| (first.event.clone(), signature, slot))
+        });
         Ok(event)
     }
 
@@ -824,6 +908,54 @@ impl Rpc for LightClient {
     ) -> Result<Option<(Vec<BatchPublicTransactionEvent>, Signature, Slot)>, RpcError> {
         self._create_and_send_transaction_with_batched_event(instructions, payer, signers)
             .await
+    }
+
+    async fn create_and_send_v1_transaction_with_event<T>(
+        &mut self,
+        instructions: &[Instruction],
+        payer: &Pubkey,
+        signers: &[&Keypair],
+        config: TransactionConfig,
+    ) -> Result<Option<(T, Signature, Slot)>, RpcError>
+    where
+        T: BorshDeserialize + Send + Debug,
+    {
+        self._create_and_send_v1_transaction_with_event::<T>(instructions, payer, signers, config)
+            .await
+    }
+
+    async fn create_and_send_v1_transaction_with_batched_event(
+        &mut self,
+        instructions: &[Instruction],
+        payer: &Pubkey,
+        signers: &[&Keypair],
+        config: TransactionConfig,
+    ) -> Result<Option<(Vec<BatchPublicTransactionEvent>, Signature, Slot)>, RpcError> {
+        self._create_and_send_v1_transaction_with_batched_event(
+            instructions,
+            payer,
+            signers,
+            config,
+        )
+        .await
+    }
+
+    async fn process_versioned_transaction_with_context(
+        &mut self,
+        transaction: VersionedTransaction,
+    ) -> Result<(Signature, Slot), RpcError> {
+        self.retry(|| async {
+            let signature = self.client.send_and_confirm_transaction(&transaction)?;
+            let sig_info = self.client.get_signature_statuses(&[signature])?;
+            let slot = sig_info
+                .value
+                .first()
+                .and_then(|s| s.as_ref())
+                .map(|s| s.slot)
+                .ok_or_else(|| RpcError::CustomError("Failed to get slot".into()))?;
+            Ok((signature, slot))
+        })
+        .await
     }
 
     /// Creates and sends a versioned transaction with address lookup tables.
@@ -993,7 +1125,6 @@ impl Rpc for LightClient {
             tree_type: TreeType::AddressV2,
         }
     }
-
 }
 
 impl MerkleTreeExt for LightClient {}

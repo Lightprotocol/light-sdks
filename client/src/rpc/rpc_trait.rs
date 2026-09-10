@@ -19,7 +19,10 @@ use solana_transaction_status_client_types::TransactionStatus;
 use super::client::RpcUrl;
 use crate::{
     indexer::{Indexer, TreeInfo},
-    rpc::errors::RpcError,
+    rpc::{
+        errors::RpcError,
+        tx_v1::{build_v1_transaction, TransactionConfig},
+    },
 };
 
 #[derive(Debug, Clone)]
@@ -176,6 +179,17 @@ pub trait Rpc: Send + Sync + Debug + 'static {
         transaction: Transaction,
     ) -> Result<(Signature, Slot), RpcError>;
 
+    /// Sends and confirms a versioned transaction, returning the signature and
+    /// the slot it landed in.
+    async fn process_versioned_transaction_with_context(
+        &mut self,
+        transaction: VersionedTransaction,
+    ) -> Result<(Signature, Slot), RpcError> {
+        let signature = self.process_versioned_transaction(transaction).await?;
+        let slot = self.get_transaction_slot(&signature).await?;
+        Ok((signature, slot))
+    }
+
     async fn create_and_send_transaction_with_event<T>(
         &mut self,
         instructions: &[Instruction],
@@ -206,6 +220,51 @@ pub trait Rpc: Send + Sync + Debug + 'static {
         signers: &'a [&'a Keypair],
         address_lookup_tables: &'a [AddressLookupTableAccount],
     ) -> Result<Signature, RpcError>;
+
+    /// Creates, signs and sends a transaction v1 (SIMD-0385).
+    ///
+    /// A v1 transaction may be up to 4,096 bytes. It has no address lookup
+    /// tables, and its compute budget comes from `config` instead of
+    /// ComputeBudget instructions: do not include those in `instructions`.
+    /// When `config.compute_unit_limit` is `None` the client applies
+    /// [`crate::rpc::DEFAULT_COMPUTE_UNIT_LIMIT`]. `config.priority_fee` is a
+    /// total in lamports.
+    ///
+    /// The cluster rejects v1 transactions until the `enable_tx_v1` feature
+    /// gate is active.
+    async fn create_and_send_v1_transaction<'a>(
+        &'a mut self,
+        instructions: &'a [Instruction],
+        payer: &'a Pubkey,
+        signers: &'a [&'a Keypair],
+        config: TransactionConfig,
+    ) -> Result<Signature, RpcError> {
+        let blockhash = self.get_latest_blockhash().await?.0;
+        let transaction = build_v1_transaction(instructions, payer, signers, blockhash, config)?;
+        self.process_versioned_transaction(transaction).await
+    }
+
+    /// Transaction v1 counterpart of `create_and_send_transaction_with_event`.
+    /// See [`Rpc::create_and_send_v1_transaction`] for the v1 rules.
+    async fn create_and_send_v1_transaction_with_event<T>(
+        &mut self,
+        instructions: &[Instruction],
+        payer: &Pubkey,
+        signers: &[&Keypair],
+        config: TransactionConfig,
+    ) -> Result<Option<(T, Signature, Slot)>, RpcError>
+    where
+        T: BorshDeserialize + Send + Debug;
+
+    /// Transaction v1 counterpart of `create_and_send_transaction_with_batched_event`.
+    /// See [`Rpc::create_and_send_v1_transaction`] for the v1 rules.
+    async fn create_and_send_v1_transaction_with_batched_event(
+        &mut self,
+        instructions: &[Instruction],
+        payer: &Pubkey,
+        signers: &[&Keypair],
+        config: TransactionConfig,
+    ) -> Result<Option<(Vec<BatchPublicTransactionEvent>, Signature, Slot)>, RpcError>;
 
     async fn create_and_send_transaction_with_public_event(
         &mut self,

@@ -1,6 +1,6 @@
 use light_sdk::instruction::PackedAccounts;
-use light_sdk_types::lca::instruction_data::compressed_proof::CompressedProof;
 use light_sdk::instruction::{PackedAddressTreeInfo, PackedStateTreeInfo, ValidityProof};
+use light_sdk_types::lca::instruction_data::compressed_proof::CompressedProof;
 use solana_pubkey::Pubkey;
 
 use super::{
